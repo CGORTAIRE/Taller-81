@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>{% block title %}NEXO — Organiza tu día{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar">
+  <a class="brand" href="{% url 'home' %}"><span class="brand-mark">N</span><span>NEXO<span class="brand-dot">.</span></span></a>
+  {% if user.is_authenticated %}
+  <nav class="main-nav"><a href="{% url 'tasks' %}" class="{% if request.resolver_match.url_name == 'tasks' %}active{% endif %}">Pendientes</a><a href="{% url 'tasks_completed' %}" class="{% if request.resolver_match.url_name == 'tasks_completed' %}active{% endif %}">Completadas</a><a href="{% url 'create_task' %}" class="nav-create">＋ Nueva tarea</a></nav>
+  <div class="user-menu"><span class="avatar">{{ user.username|first|upper }}</span><span class="user-name">{{ user.username }}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout" title="Cerrar sesión">Salir ↗</button></form></div>
+  {% else %}<nav class="main-nav"><a href="{% url 'signin' %}">Iniciar sesión</a><a class="nav-create" href="{% url 'signup' %}">Crear cuenta ↗</a></nav>{% endif %}
+</header>
+<main class="shell">
+  {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer"><span>NEXO / ESPACIO DE TRABAJO PERSONAL</span><span>Menos ruido. Más enfoque.</span></footer>
+</body></html>
